@@ -1,0 +1,11 @@
+# Toutes les adresses passent par index.php (remplace router.php sur Apache)
+RewriteEngine On
+
+# Bloquer l'accès direct aux dossiers sensibles
+RewriteRule ^(database|vendor|models|controllers|providers|routes|views)(/|$) - [F,L]
+RewriteRule ^(composer\.(json|lock)|config\.php|README\.md)$ - [F,L]
+
+# Les vrais fichiers (CSS, JS, images) sont servis normalement
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.php [QSA,L]
